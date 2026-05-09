@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Happy Mother's Day ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      overflow-x:hidden;
+      background:#0f172a;
+      color:white;
+    }
+
+    /* BACKGROUND */
+
+    body::before{
+      content:'';
+      position:fixed;
+      width:100%;
+      height:100%;
+      background:
+      radial-gradient(circle at top left,#ff0080 0%,transparent 25%),
+      radial-gradient(circle at bottom right,#7928ca 0%,transparent 25%),
+      radial-gradient(circle at center,#00c6ff 0%,transparent 30%);
+      z-index:-2;
+      animation:bgMove 10s infinite alternate;
+    }
+
+    body::after{
+      content:'';
+      position:fixed;
+      width:100%;
+      height:100%;
+      backdrop-filter:blur(80px);
+      z-index:-1;
+    }
+
+    @keyframes bgMove{
+
+      0%{
+        transform:scale(1);
+      }
+
+      100%{
+        transform:scale(1.2);
+      }
+
+    }
+
+    /* HERO */
+
+    .hero{
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+      position:relative;
+    }
+
+    .hero h1{
+      font-family:'Dancing Script',cursive;
+      font-size:95px;
+      color:white;
+      text-shadow:0 0 25px rgba(255,255,255,0.8);
+      animation:glow 2s infinite alternate;
+    }
+
+    .hero p{
+      margin-top:30px;
+      max-width:900px;
+      font-size:24px;
+      line-height:1.9;
+      background:rgba(255,255,255,0.08);
+      padding:30px;
+      border-radius:30px;
+      backdrop-filter:blur(15px);
+      border:1px solid rgba(255,255,255,0.15);
+      box-shadow:0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    .scroll{
+      margin-top:40px;
+      font-size:22px;
+      font-weight:600;
+      color:#ffd6f6;
+      animation:bounce 1.5s infinite;
+    }
+
+    /* GALLERY */
+
+    .gallery{
+      min-height:100vh;
+      padding:100px 8%;
+    }
+
+    .gallery-title{
+      text-align:center;
+      font-size:65px;
+      font-family:'Dancing Script',cursive;
+      margin-bottom:70px;
+      color:#fff;
+      text-shadow:0 0 20px rgba(255,255,255,0.7);
+    }
+
+    .photos{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:35px;
+    }
+
+    .card{
+      position:relative;
+      overflow:hidden;
+      border-radius:30px;
+      transition:0.5s;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(15px);
+      border:1px solid rgba(255,255,255,0.15);
+      box-shadow:0 10px 35px rgba(0,0,0,0.3);
+    }
+
+    .card:hover{
+      transform:translateY(-15px) scale(1.03);
+      box-shadow:0 20px 40px rgba(255,0,128,0.4);
+    }
+
+    .card img{
+      width:100%;
+      height:420px;
+      object-fit:cover;
+      display:block;
+      transition:0.5s;
+    }
+
+    .card:hover img{
+      transform:scale(1.08);
+    }
+
+    .overlay{
+      position:absolute;
+      bottom:0;
+      left:0;
+      width:100%;
+      padding:25px;
+      background:linear-gradient(to top,rgba(0,0,0,0.85),transparent);
+    }
+
+    .overlay h3{
+      font-size:28px;
+      margin-bottom:10px;
+    }
+
+    .overlay p{
+      font-size:16px;
+      color:#ddd;
+    }
+
+    /* FLOATING HEARTS */
+
+    .heart{
+      position:fixed;
+      color:#ff4da6;
+      animation:float 6s linear infinite;
+      opacity:0.7;
+      z-index:999;
+      pointer-events:none;
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes glow{
+
+      from{
+        text-shadow:0 0 15px #fff;
+      }
+
+      to{
+        text-shadow:0 0 40px #ff4da6;
+      }
+
+    }
+
+    @keyframes bounce{
+
+      0%,100%{
+        transform:translateY(0);
+      }
+
+      50%{
+        transform:translateY(12px);
+      }
+
+    }
+
+    @keyframes float{
+
+      0%{
+        transform:translateY(100vh) scale(0);
+      }
+
+      100%{
+        transform:translateY(-10vh) scale(1);
+      }
+
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:55px;
+      }
+
+      .hero p{
+        font-size:18px;
+        padding:20px;
+      }
+
+      .gallery-title{
+        font-size:45px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEARTS -->
+
+  <script>
+
+    for(let i=0;i<40;i++){
+
+      let heart=document.createElement("div");
+
+      heart.className="heart";
+
+      heart.innerHTML="💖";
+
+      heart.style.left=Math.random()*100+"vw";
+
+      heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+      heart.style.fontSize=(Math.random()*20+15)+"px";
+
+      document.body.appendChild(heart);
+
+    }
+
+  </script>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <h1>Happy Mother's Day Amma ❤️</h1>
+
+    <p>
+      Thank you for always standing beside me through every smile, every tear,
+      and every challenge. Your love gives me strength, comfort, and happiness every single day.
+      No matter how old I grow, I will always remain your little child.
+      I love you more than words can ever express 💖
+    </p>
+
+    <div class="scroll">
+      Scroll Down To Relive Our Beautiful Memories ✨
+    </div>
+
+  </section>
+
+  <!-- GALLERY -->
+
+  <section class="gallery">
+
+    <h2 class="gallery-title">Our Beautiful Journey 📸</h2>
+
+    <div class="photos">
+
+      <div class="card">
+        <img src="mom.jpg">
+
+        <div class="overlay">
+          <h3>My Beautiful Mom ❤️</h3>
+          <p>The most caring and loving person in my life.</p>
+        </div>
+
+      </div>
+
+      <div class="card">
+        <img src="mom1.jpg">
+
+        <div class="overlay">
+          <h3>Forever My Superhero 💕</h3>
+          <p>You always protect me with endless love.</p>
+        </div>
+
+      </div>
+
+      <div class="card">
+        <img src="mom2.jpg">
+
+        <div class="overlay">
+          <h3>My Happiness 🥰</h3>
+          <p>I love you more than anybody.</p>
+        </div>
+
+      </div>
+
+      <div class="card">
+        <img src="mom3.jpg">
+
+        <div class="overlay">
+          <h3>My lifeline💖</h3>
+          <p>You are everything to me.</p>
+        </div>
+
+      </div>
+
+      <div class="card">
+        <img src="mom4.jpg">
+
+        <div class="overlay">
+          <h3>My Whole World 🌸</h3>
+          <p>Your smile makes my world brighter.</p>
+        </div>
+
+      </div>
+
+      <div class="card">
+        <img src="mom5.jpg">
+
+        <div class="overlay">
+          <h3>Love You Amma ❤️</h3>
+          <p>Thank you for everything you do for me.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</body>
+</html>
